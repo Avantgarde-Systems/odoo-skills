@@ -6,7 +6,7 @@ Plugins that teach Claude Code and OpenAI Codex how to build, check and ship Odo
 | Plugin | What it does |
 |---|---|
 | **Odoo Addon Kit** (`odoo-addon-kit`) | knowledge: port between versions, test on every version, publish on the Odoo Apps store |
-| **Odoo Review Kit** (`odoo-review-kit`) | agentic: reviews your branch against its base, runs the tests, writes and runs temporary tests, reports fixes |
+| **Odoo Review Kit** (`odoo-review-kit`) | agentic: branch review with temporary tests, security audit that proves findings with exploit tests |
 
 ## Odoo Addon Kit
 
@@ -65,6 +65,12 @@ folder.
 
 Run it with "review my branch" or `/odoo-branch-review 19.0` in Claude Code.
 
+`odoo-security-audit` audits a whole module like an attacker with an account: it maps the attack surface (models
+and access lines, record rules, routes, methods any logged-in user can call over RPC, secrets, `sudo()`, raw SQL,
+eval, outgoing requests, raw HTML), reviews each item, proves the risky ones with temporary exploit tests as an
+internal user, a portal user and an anonymous visitor on a local test database, and reports findings by severity
+with fixes. Run it with "security audit of my_module".
+
 ```
 /plugin install odoo-review-kit --marketplace Avantgarde-Systems/odoo-skills
 codex plugin add odoo-review-kit@avantgarde-systems      # Codex, after adding the marketplace
@@ -80,6 +86,7 @@ plugins/odoo-addon-kit/skills/
   odoo-port-module/       agentic port loop + scripts/port_scan.py (finds what to change for a direction)
 plugins/odoo-review-kit/skills/
   odoo-branch-review/     workflow + scripts/branch_scope.py (reads git only) + review checklist + test guide
+  odoo-security-audit/    workflow + scripts/security_scan.py (attack surface map) + attack surface notes + exploit test template
 ```
 
 The skills are Markdown plus a few small scripts. `branch_scope.py`, `port_scan.py` and `security_scan.py` only read files and git. `scripts/test.sh` runs on your machine when you or the agent call it: it starts the

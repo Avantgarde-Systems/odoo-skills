@@ -1,7 +1,7 @@
 {
   "name": "odoo-review-kit",
   "displayName": "Odoo Review Kit",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Agentic review for Odoo branches: compares your commits with the base branch, runs the changed modules' tests, writes and runs temporary tests, and reports findings with fixes.",
   "author": {
     "name": "Avantgarde Systems",

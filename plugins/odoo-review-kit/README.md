@@ -8,6 +8,10 @@ Agentic skills for Claude Code and OpenAI Codex that check Odoo addon work befor
   tests for changed code that has none, removes them again and reports findings with proposed fixes. It commits,
   pushes and merges nothing.
 
+- `odoo-security-audit`: maps a module's attack surface, reviews it, proves risky items with temporary exploit
+  tests on a local test database (internal user, portal user, anonymous visitor) and reports findings by
+  severity with fixes.
+
 Install in Claude Code:
 
 ```
