@@ -7,7 +7,7 @@ Plugins that teach Claude Code and OpenAI Codex how to build, check and ship Odo
 |---|---|
 | **Odoo Addon Kit** (`odoo-addon-kit`) | knowledge: port between versions, test on every version, publish on the Odoo Apps store |
 | **Odoo Review Kit** (`odoo-review-kit`) | agentic: branch review with temporary tests, security audit with exploit tests, update check against existing data |
-| **Odoo DevOps Kit** (`odoo-devops-kit`) | servers: production audit of config, proxy, database and exposure |
+| **Odoo DevOps Kit** (`odoo-devops-kit`) | servers: production audit, log triage by cause |
 
 ## Odoo Addon Kit
 
@@ -87,6 +87,7 @@ codex plugin add odoo-review-kit@avantgarde-systems      # Codex, after adding t
 | Skill | Use it when |
 |---|---|
 | `odoo-server-audit` | checking or hardening a production server: `odoo.conf` (workers, limits, database manager, master password, dbfilter, proxy mode), what the server shows over HTTP, the reverse proxy and websocket, PostgreSQL, backups, the host |
+| `odoo-log-triage` | Odoo is slow, crashing or failing crons: groups the log's errors by cause with the custom-code frame, finds worker kills, database locks and the slowest requests, explains and ranks the fixes |
 
 ```
 /plugin install odoo-devops-kit --marketplace Avantgarde-Systems/odoo-skills
@@ -109,10 +110,11 @@ plugins/odoo-review-kit/skills/
   odoo-upgrade-check/     workflow + scripts/snapshot.py (data snapshot in odoo shell, compare before/after)
 plugins/odoo-devops-kit/skills/
   odoo-server-audit/      workflow + scripts/config_audit.py, scripts/http_probe.py + production checklist (nginx, PostgreSQL, Docker, host)
+  odoo-log-triage/        workflow + scripts/log_triage.py (groups a log by cause) + error patterns with causes and fixes
 ```
 
-The skills are Markdown plus a few small scripts. `branch_scope.py`, `port_scan.py`, `security_scan.py` and
-`config_audit.py` only read files and git; `http_probe.py` sends ordinary requests only to the server URL you give it. `scripts/test.sh` runs on your machine when you or the agent call it: it starts the
+The skills are Markdown plus a few small scripts. `branch_scope.py`, `port_scan.py`, `security_scan.py`,
+`config_audit.py` and `log_triage.py` only read files and git; `http_probe.py` sends ordinary requests only to the server URL you give it. `scripts/test.sh` runs on your machine when you or the agent call it: it starts the
 containers of your own compose file and talks to nothing else. The plugins collect no data and make no network
 calls of their own.
 
