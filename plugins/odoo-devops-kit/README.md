@@ -10,6 +10,10 @@ Skills for Claude Code and OpenAI Codex that look after Odoo 17-20 servers.
 - `odoo-log-triage`: groups an Odoo log by cause with the custom-code frame that raised each error, finds worker
   kills, cron failures, database locks and the slowest requests, and explains the fixes in order of impact.
 
+- `odoo-staging-copy`: copies a production database and filestore with Odoo's own commands, neutralizes the copy,
+  then finds and fixes what neutralization misses: custom modules' API keys and endpoints, external file storage,
+  inboxes, queue jobs, the base URL.
+
 Install in Claude Code:
 
 ```

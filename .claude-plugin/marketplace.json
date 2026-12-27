@@ -34,8 +34,8 @@
     {
       "name": "odoo-devops-kit",
       "source": "./plugins/odoo-devops-kit",
-      "description": "DevOps skills for Odoo servers: production audit of config, proxy and database; log triage by cause.",
-      "version": "1.1.0",
+      "description": "DevOps skills for Odoo servers: production audit, log triage by cause, safe staging copies.",
+      "version": "1.2.0",
       "tags": [
         "odoo",
         "devops",
