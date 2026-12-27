@@ -1,0 +1,24 @@
+# Odoo DevOps Kit
+
+Skills for Claude Code and OpenAI Codex that look after Odoo 17-20 servers.
+
+- `odoo-server-audit`: checks a production server: `odoo.conf` (workers, limits, database manager, master
+  password, dbfilter, proxy mode), what the server shows over HTTP (database manager and list, version, HTTPS,
+  headers), the reverse proxy and websocket route, PostgreSQL, backups and the host. Reports findings by level with
+  the exact config change, and changes nothing without your go-ahead.
+
+Install in Claude Code:
+
+```
+/plugin install odoo-devops-kit --marketplace Avantgarde-Systems/odoo-skills
+```
+
+Then ask "audit my Odoo server" and share your `odoo.conf` and URL. For Codex and other agents see
+https://github.com/Avantgarde-Systems/odoo-skills.
+
+The helper scripts only read the files you point them at and send ordinary HTTP requests to the server you name.
+Nothing is collected or sent anywhere else. Use them only on servers you run.
+
+Made by Avantgarde Systems (https://avantgarde.systems). Our Odoo addons:
+https://apps.odoo.com/apps/modules/browse?author=Avantgarde%20Systems. MIT licence. Odoo is a trademark of
+Odoo S.A.; this project is not affiliated with or endorsed by Odoo S.A.

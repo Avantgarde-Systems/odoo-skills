@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "odoo-review-kit",
   "version": "1.2.0",
-  "description": "Agentic review for Odoo branches: compares your commits with the base branch, runs the changed modules' tests, writes and runs temporary tests, and reports findings with fixes.",
+  "description": "Agentic checks for Odoo modules: branch review with temporary tests, security audit with exploit tests, and an update check against existing data.",
   "author": {
     "name": "Avantgarde Systems",
     "email": "contact.avantgarde.systems@gmail.com",

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "odoo-devops-kit",
+  "version": "1.0.0",
+  "description": "DevOps skills for Odoo servers: audit a production server and its config, triage logs, make safe staging copies and prove backups restore.",
+  "author": {
+    "name": "Avantgarde Systems",
+    "email": "contact.avantgarde.systems@gmail.com",
+    "url": "https://avantgarde.systems"
+  },
+  "homepage": "https://github.com/Avantgarde-Systems/odoo-skills",
+  "repository": "https://github.com/Avantgarde-Systems/odoo-skills",
+  "license": "MIT",
+  "keywords": [
+    "odoo",
+    "devops",
+    "server",
+    "nginx",
+    "postgresql",
+    "backup",
+    "logs",
+    "erp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Odoo DevOps Kit",
+        "shortDescription": "Audit, debug and back up Odoo servers",
+        "developerName": "Avantgarde Systems",
+        "category": "Coding",
+        "websiteURL": "https://github.com/Avantgarde-Systems/odoo-skills",
+        "logo": "./assets/icon.png",
+        "brandColor": "#3D5AFE"
+      }
+    }
+  }
+}

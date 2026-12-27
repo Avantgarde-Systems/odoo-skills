@@ -6,7 +6,8 @@ Plugins that teach Claude Code and OpenAI Codex how to build, check and ship Odo
 | Plugin | What it does |
 |---|---|
 | **Odoo Addon Kit** (`odoo-addon-kit`) | knowledge: port between versions, test on every version, publish on the Odoo Apps store |
-| **Odoo Review Kit** (`odoo-review-kit`) | agentic: branch review with temporary tests, security audit that proves findings with exploit tests |
+| **Odoo Review Kit** (`odoo-review-kit`) | agentic: branch review with temporary tests, security audit with exploit tests, update check against existing data |
+| **Odoo DevOps Kit** (`odoo-devops-kit`) | servers: production audit of config, proxy, database and exposure |
 
 ## Odoo Addon Kit
 
@@ -81,6 +82,19 @@ these. Run it with "is it safe to update my_module from 19.0 to my branch?".
 codex plugin add odoo-review-kit@avantgarde-systems      # Codex, after adding the marketplace
 ```
 
+## Odoo DevOps Kit
+
+| Skill | Use it when |
+|---|---|
+| `odoo-server-audit` | checking or hardening a production server: `odoo.conf` (workers, limits, database manager, master password, dbfilter, proxy mode), what the server shows over HTTP, the reverse proxy and websocket, PostgreSQL, backups, the host |
+
+```
+/plugin install odoo-devops-kit --marketplace Avantgarde-Systems/odoo-skills
+codex plugin add odoo-devops-kit@avantgarde-systems      # Codex, after adding the marketplace
+```
+
+The DevOps skills read and report first, and change a server only after you agree to each change.
+
 ## What is inside
 
 ```
@@ -93,9 +107,12 @@ plugins/odoo-review-kit/skills/
   odoo-branch-review/     workflow + scripts/branch_scope.py (reads git only) + review checklist + test guide
   odoo-security-audit/    workflow + scripts/security_scan.py (attack surface map) + attack surface notes + exploit test template
   odoo-upgrade-check/     workflow + scripts/snapshot.py (data snapshot in odoo shell, compare before/after)
+plugins/odoo-devops-kit/skills/
+  odoo-server-audit/      workflow + scripts/config_audit.py, scripts/http_probe.py + production checklist (nginx, PostgreSQL, Docker, host)
 ```
 
-The skills are Markdown plus a few small scripts. `branch_scope.py`, `port_scan.py` and `security_scan.py` only read files and git. `scripts/test.sh` runs on your machine when you or the agent call it: it starts the
+The skills are Markdown plus a few small scripts. `branch_scope.py`, `port_scan.py`, `security_scan.py` and
+`config_audit.py` only read files and git; `http_probe.py` sends ordinary requests only to the server URL you give it. `scripts/test.sh` runs on your machine when you or the agent call it: it starts the
 containers of your own compose file and talks to nothing else. The plugins collect no data and make no network
 calls of their own.
 

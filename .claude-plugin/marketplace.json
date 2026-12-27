@@ -30,6 +30,21 @@
         "code-review",
         "testing"
       ]
+    },
+    {
+      "name": "odoo-devops-kit",
+      "source": "./plugins/odoo-devops-kit",
+      "description": "DevOps skills for Odoo servers: audit a production server, its config, proxy and database.",
+      "version": "1.0.0",
+      "tags": [
+        "odoo",
+        "devops",
+        "server",
+        "nginx",
+        "postgresql",
+        "backup"
+      ],
+      "category": "development"
     }
   ]
 }
