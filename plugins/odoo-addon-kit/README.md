@@ -6,6 +6,8 @@ Skills for Claude Code and OpenAI Codex that help build Odoo addons for Odoo 17,
   (access rights in `ir.access`, typed system parameters, Owl 3, moved imports, the Odoo 17 JS header and more).
 - `odoo-module-testing`: run a module's tests on several Odoo versions in parallel with Docker or Podman, each on a
   fresh database, and write tests that hold on every version.
+- `odoo-port-module`: agentic port of a module to another Odoo version: copy, scan for what to change, adapt,
+  install and run the tests on the target version, fix and rerun until green.
 - `odoo-app-store`: publish on the Odoo Apps store: manifest keys, one branch per version, a store page that
   survives the store's HTML sanitizer, images, prices and updates.
 

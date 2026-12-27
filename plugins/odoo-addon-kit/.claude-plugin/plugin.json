@@ -1,7 +1,7 @@
 {
   "name": "odoo-addon-kit",
   "displayName": "Odoo Addon Kit",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Skills for building Odoo addons on Odoo 17-20: porting between versions, testing on every version with Docker, and publishing on the Odoo Apps store.",
   "author": {
     "name": "Avantgarde Systems",
