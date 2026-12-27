@@ -45,6 +45,20 @@
         "backup"
       ],
       "category": "development"
+    },
+    {
+      "name": "odoo-ai-kit",
+      "source": "./plugins/odoo-ai-kit",
+      "description": "Connect Claude or Codex to a live Odoo database safely: least-privilege user, read-only keys, read-only API client.",
+      "version": "1.0.0",
+      "tags": [
+        "odoo",
+        "api",
+        "data",
+        "ai-agent",
+        "erp"
+      ],
+      "category": "development"
     }
   ]
 }

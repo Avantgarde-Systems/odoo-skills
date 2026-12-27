@@ -8,6 +8,7 @@ Plugins that teach Claude Code and OpenAI Codex how to build, check and ship Odo
 | **Odoo Addon Kit** (`odoo-addon-kit`) | knowledge: port between versions, test on every version, publish on the Odoo Apps store |
 | **Odoo Review Kit** (`odoo-review-kit`) | agentic: branch review with temporary tests, security audit with exploit tests, update check against existing data |
 | **Odoo DevOps Kit** (`odoo-devops-kit`) | servers: production audit, log triage by cause, safe staging copies, backup restore drills |
+| **Odoo AI Kit** (`odoo-ai-kit`) | data: connect the agent to a live Odoo safely and query it |
 
 ## Odoo Addon Kit
 
@@ -98,6 +99,17 @@ codex plugin add odoo-devops-kit@avantgarde-systems      # Codex, after adding t
 
 The DevOps skills read and report first, and change a server only after you agree to each change.
 
+## Odoo AI Kit
+
+| Skill | Use it when |
+|---|---|
+| `odoo-ai-connect` | the agent should read or (with your approval) change data in a live Odoo: sets up a least-privilege user and API key (read-only key on 20) kept out of chat and git, then queries through JSON-2 (19-20) or JSON-RPC (17-18) with a read-only-by-default client |
+
+```
+/plugin install odoo-ai-kit --marketplace Avantgarde-Systems/odoo-skills
+codex plugin add odoo-ai-kit@avantgarde-systems      # Codex, after adding the marketplace
+```
+
 ## What is inside
 
 ```
@@ -115,10 +127,13 @@ plugins/odoo-devops-kit/skills/
   odoo-log-triage/        workflow + scripts/log_triage.py (groups a log by cause) + error patterns with causes and fixes
   odoo-staging-copy/      workflow + scripts/staging_check.py (what a copy can still reach, read-only in odoo shell)
   odoo-backup-drill/      workflow + scripts/restore_verify.py (filestore, data age and counts of a restored database)
+plugins/odoo-ai-kit/skills/
+  odoo-ai-connect/        workflow + scripts/odoo_rpc.py (read-only-by-default client for Odoo 17-20, standard library only)
 ```
 
 The skills are Markdown plus a few small scripts. `branch_scope.py`, `port_scan.py`, `security_scan.py`,
-`config_audit.py` and `log_triage.py` only read files and git; `http_probe.py` sends ordinary requests only to the server URL you give it. `scripts/test.sh` runs on your machine when you or the agent call it: it starts the
+`config_audit.py` and `log_triage.py` only read files and git; `http_probe.py` sends ordinary requests only to the server URL you give it, and `odoo_rpc.py` only to the Odoo
+in your env file. `scripts/test.sh` runs on your machine when you or the agent call it: it starts the
 containers of your own compose file and talks to nothing else. The plugins collect no data and make no network
 calls of their own.
 

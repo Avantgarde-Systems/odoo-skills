@@ -1,0 +1,24 @@
+{
+  "name": "odoo-ai-kit",
+  "displayName": "Odoo AI Kit",
+  "version": "1.0.0",
+  "description": "Connect Claude or Codex to a live Odoo database safely and work with its data: least-privilege user, read-only keys, a small read-only-by-default API client.",
+  "author": {
+    "name": "Avantgarde Systems",
+    "email": "contact.avantgarde.systems@gmail.com",
+    "url": "https://avantgarde.systems"
+  },
+  "homepage": "https://github.com/Avantgarde-Systems/odoo-skills",
+  "repository": "https://github.com/Avantgarde-Systems/odoo-skills",
+  "license": "MIT",
+  "keywords": [
+    "odoo",
+    "erp",
+    "api",
+    "json-rpc",
+    "data",
+    "ai-agent"
+  ],
+  "icon": "./assets/icon.png",
+  "supportUrl": "https://github.com/Avantgarde-Systems/odoo-skills/issues"
+}
