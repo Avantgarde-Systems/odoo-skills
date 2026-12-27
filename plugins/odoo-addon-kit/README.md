@@ -12,6 +12,8 @@ Skills for Claude Code and OpenAI Codex that help build Odoo addons for Odoo 17,
   check .po files (placeholders, HTML, plural forms, headers) and load or refresh translations.
 - `odoo-performance`: measure slow screens, reports and crons, find N+1 loops, Python-side filtering, missing
   indexes and bad computes, fix them and prove the gain with query counts and timings.
+- `odoo-store-page-check`: check a whole store branch before pushing it: manifests, version bumps against the
+  published branch, icons and the description page against the store's rules.
 - `odoo-app-store`: publish on the Odoo Apps store: manifest keys, one branch per version, a store page that
   survives the store's HTML sanitizer, images, prices and updates.
 
