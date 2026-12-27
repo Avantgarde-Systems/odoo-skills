@@ -1,7 +1,7 @@
 {
   "name": "odoo-devops-kit",
   "displayName": "Odoo DevOps Kit",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "DevOps skills for Odoo servers: audit a production server and its config, triage logs, make safe staging copies and prove backups restore.",
   "author": {
     "name": "Avantgarde Systems",

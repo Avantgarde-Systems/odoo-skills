@@ -35,7 +35,7 @@
       "name": "odoo-devops-kit",
       "source": "./plugins/odoo-devops-kit",
       "description": "DevOps skills for Odoo servers: production audit, log triage by cause, safe staging copies, backup restore drills.",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "tags": [
         "odoo",
         "devops",

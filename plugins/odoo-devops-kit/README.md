@@ -17,6 +17,9 @@ Skills for Claude Code and OpenAI Codex that look after Odoo 17-20 servers.
 - `odoo-backup-drill`: restores the latest backup into a throwaway database and proves it: filestore present,
   how old the data is, record counts against production, restore time, and the exact steps for your runbook.
 
+- `odoo-db-health`: a read-only health report straight from PostgreSQL: pending modules that stop the crons, size,
+  vacuum, indexes, attachments, the mail queue, overdue and failing crons, housekeeping tables and locks.
+
 Install in Claude Code:
 
 ```
