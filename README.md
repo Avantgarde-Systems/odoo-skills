@@ -21,6 +21,7 @@ code and checked against the Odoo source; none is copied from release notes or g
 | `odoo-module-testing` | running tests on several Odoo versions with Docker/Podman, writing tests that hold on every version |
 | `odoo-app-store` | publishing on apps.odoo.com: manifest keys, branches, a store page that survives the sanitizer, updates |
 | `odoo-port-module` | agentic: ports a module to another version itself, runs the tests there and fixes until green |
+| `odoo-translations` | translating a module: strings that really get exported (Python, JS, XML, data), the .pot export per version, .po files checked for placeholders, tags and headers, loading and refreshing translations |
 
 The agent picks a skill by itself when your request matches it; you can also name it ("use odoo-version-porting
 to port this module to 20").
@@ -118,6 +119,7 @@ plugins/odoo-addon-kit/skills/
   odoo-module-testing/    workflow + scripts/test.sh and scripts/docker-compose.yml (Odoo 17-20 + Postgres)
   odoo-app-store/         workflow + references: manifest.md, page-template.md
   odoo-port-module/       agentic port loop + scripts/port_scan.py (finds what to change for a direction)
+  odoo-translations/      workflow + scripts/po_check.py (.po files against the .pot) + plural forms + pitfalls
 plugins/odoo-review-kit/skills/
   odoo-branch-review/     workflow + scripts/branch_scope.py (reads git only) + review checklist + test guide
   odoo-security-audit/    workflow + scripts/security_scan.py (attack surface map) + attack surface notes + exploit test template
@@ -131,7 +133,7 @@ plugins/odoo-ai-kit/skills/
   odoo-ai-connect/        workflow + scripts/odoo_rpc.py (read-only-by-default client for Odoo 17-20, standard library only)
 ```
 
-The skills are Markdown plus a few small scripts. `branch_scope.py`, `port_scan.py`, `security_scan.py`,
+The skills are Markdown plus a few small scripts. `branch_scope.py`, `port_scan.py`, `po_check.py`, `security_scan.py`,
 `config_audit.py` and `log_triage.py` only read files and git; `http_probe.py` sends ordinary requests only to the server URL you give it, and `odoo_rpc.py` only to the Odoo
 in your env file. `scripts/test.sh` runs on your machine when you or the agent call it: it starts the
 containers of your own compose file and talks to nothing else. The plugins collect no data and make no network

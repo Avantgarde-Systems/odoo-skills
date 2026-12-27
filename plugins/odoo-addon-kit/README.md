@@ -8,6 +8,8 @@ Skills for Claude Code and OpenAI Codex that help build Odoo addons for Odoo 17,
   fresh database, and write tests that hold on every version.
 - `odoo-port-module`: agentic port of a module to another Odoo version: copy, scan for what to change, adapt,
   install and run the tests on the target version, fix and rerun until green.
+- `odoo-translations`: make strings translatable in Python, JavaScript, XML and data, export the .pot per version,
+  check .po files (placeholders, HTML, plural forms, headers) and load or refresh translations.
 - `odoo-app-store`: publish on the Odoo Apps store: manifest keys, one branch per version, a store page that
   survives the store's HTML sanitizer, images, prices and updates.
 
@@ -19,8 +21,8 @@ Install in Claude Code:
 
 For Codex and other agents see https://github.com/Avantgarde-Systems/odoo-skills.
 
-The skills are Markdown plus one shell script (`odoo-module-testing/scripts/test.sh`) that runs only when called
-and only talks to your local containers. No data is collected and nothing is sent anywhere.
+The skills are Markdown plus small scripts: `odoo-module-testing/scripts/test.sh` runs only when called and only
+talks to your local containers; the Python helpers only read files. No data is collected and nothing is sent anywhere.
 
 Made by Avantgarde Systems (https://avantgarde.systems). Our Odoo addons:
 https://apps.odoo.com/apps/modules/browse?author=Avantgarde%20Systems. MIT licence. Odoo is a trademark of
