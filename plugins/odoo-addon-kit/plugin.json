@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "odoo-addon-kit",
+  "version": "1.0.0",
+  "description": "Skills for building Odoo addons on Odoo 17-20: porting between versions, testing on every version with Docker, and publishing on the Odoo Apps store.",
+  "author": {
+    "name": "Avantgarde Systems",
+    "email": "contact.avantgarde.systems@gmail.com",
+    "url": "https://avantgarde.systems"
+  },
+  "homepage": "https://github.com/Avantgarde-Systems/odoo-skills",
+  "repository": "https://github.com/Avantgarde-Systems/odoo-skills",
+  "license": "MIT",
+  "keywords": [
+    "odoo",
+    "erp",
+    "python",
+    "porting",
+    "migration",
+    "testing",
+    "odoo-apps",
+    "addons"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Odoo Addon Kit",
+        "shortDescription": "Port, test and publish Odoo addons on Odoo 17-20",
+        "developerName": "Avantgarde Systems",
+        "category": "Coding",
+        "websiteURL": "https://github.com/Avantgarde-Systems/odoo-skills",
+        "logo": "./assets/icon.png",
+        "brandColor": "#3D5AFE"
+      }
+    }
+  }
+}

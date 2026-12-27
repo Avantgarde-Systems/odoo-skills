@@ -1,0 +1,25 @@
+# Odoo Addon Kit
+
+Skills for Claude Code and OpenAI Codex that help build Odoo addons for Odoo 17, 18, 19 and 20:
+
+- `odoo-version-porting`: port or backport a module between 17, 18, 19 and 20, with the concrete API differences
+  (access rights in `ir.access`, typed system parameters, Owl 3, moved imports, the Odoo 17 JS header and more).
+- `odoo-module-testing`: run a module's tests on several Odoo versions in parallel with Docker or Podman, each on a
+  fresh database, and write tests that hold on every version.
+- `odoo-app-store`: publish on the Odoo Apps store: manifest keys, one branch per version, a store page that
+  survives the store's HTML sanitizer, images, prices and updates.
+
+Install in Claude Code:
+
+```
+/plugin install odoo-addon-kit --marketplace Avantgarde-Systems/odoo-skills
+```
+
+For Codex and other agents see https://github.com/Avantgarde-Systems/odoo-skills.
+
+The skills are Markdown plus one shell script (`odoo-module-testing/scripts/test.sh`) that runs only when called
+and only talks to your local containers. No data is collected and nothing is sent anywhere.
+
+Made by Avantgarde Systems (https://avantgarde.systems). Our Odoo addons:
+https://apps.odoo.com/apps/modules/browse?author=Avantgarde%20Systems. MIT licence. Odoo is a trademark of
+Odoo S.A.; this project is not affiliated with or endorsed by Odoo S.A.
