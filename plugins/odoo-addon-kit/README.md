@@ -10,6 +10,8 @@ Skills for Claude Code and OpenAI Codex that help build Odoo addons for Odoo 17,
   install and run the tests on the target version, fix and rerun until green.
 - `odoo-translations`: make strings translatable in Python, JavaScript, XML and data, export the .pot per version,
   check .po files (placeholders, HTML, plural forms, headers) and load or refresh translations.
+- `odoo-performance`: measure slow screens, reports and crons, find N+1 loops, Python-side filtering, missing
+  indexes and bad computes, fix them and prove the gain with query counts and timings.
 - `odoo-app-store`: publish on the Odoo Apps store: manifest keys, one branch per version, a store page that
   survives the store's HTML sanitizer, images, prices and updates.
 
