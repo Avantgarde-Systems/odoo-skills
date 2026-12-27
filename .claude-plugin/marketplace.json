@@ -22,8 +22,8 @@
     {
       "name": "odoo-review-kit",
       "source": "./plugins/odoo-review-kit",
-      "description": "Agentic checks of Odoo modules: branch review with temporary tests, security audit with proof by exploit tests.",
-      "version": "1.1.0",
+      "description": "Agentic checks of Odoo modules: branch review with temporary tests, security audit with exploit tests, update check against existing data.",
+      "version": "1.2.0",
       "category": "development",
       "tags": [
         "odoo",

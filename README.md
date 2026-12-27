@@ -71,6 +71,11 @@ eval, outgoing requests, raw HTML), reviews each item, proves the risky ones wit
 internal user, a portal user and an anonymous visitor on a local test database, and reports findings by severity
 with fixes. Run it with "security audit of my_module".
 
+`odoo-upgrade-check` installs the previous version of a module on a throwaway database, fills it with realistic
+records, updates it to your new code and compares the data before and after: lost records, fields dropped by a
+rename, required columns left empty, selection values the new code no longer knows. Fresh-install tests never see
+these. Run it with "is it safe to update my_module from 19.0 to my branch?".
+
 ```
 /plugin install odoo-review-kit --marketplace Avantgarde-Systems/odoo-skills
 codex plugin add odoo-review-kit@avantgarde-systems      # Codex, after adding the marketplace
@@ -87,6 +92,7 @@ plugins/odoo-addon-kit/skills/
 plugins/odoo-review-kit/skills/
   odoo-branch-review/     workflow + scripts/branch_scope.py (reads git only) + review checklist + test guide
   odoo-security-audit/    workflow + scripts/security_scan.py (attack surface map) + attack surface notes + exploit test template
+  odoo-upgrade-check/     workflow + scripts/snapshot.py (data snapshot in odoo shell, compare before/after)
 ```
 
 The skills are Markdown plus a few small scripts. `branch_scope.py`, `port_scan.py` and `security_scan.py` only read files and git. `scripts/test.sh` runs on your machine when you or the agent call it: it starts the

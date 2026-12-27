@@ -12,6 +12,10 @@ Agentic skills for Claude Code and OpenAI Codex that check Odoo addon work befor
   tests on a local test database (internal user, portal user, anonymous visitor) and reports findings by
   severity with fixes.
 
+- `odoo-upgrade-check`: installs the old version of a module on a throwaway database with realistic data,
+  updates it to the new code and compares the data before and after (lost records, dropped fields, required
+  columns left empty, unknown selection values).
+
 Install in Claude Code:
 
 ```
