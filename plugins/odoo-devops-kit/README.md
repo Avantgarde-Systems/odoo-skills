@@ -14,6 +14,9 @@ Skills for Claude Code and OpenAI Codex that look after Odoo 17-20 servers.
   then finds and fixes what neutralization misses: custom modules' API keys and endpoints, external file storage,
   inboxes, queue jobs, the base URL.
 
+- `odoo-backup-drill`: restores the latest backup into a throwaway database and proves it: filestore present,
+  how old the data is, record counts against production, restore time, and the exact steps for your runbook.
+
 Install in Claude Code:
 
 ```

@@ -7,7 +7,7 @@ Plugins that teach Claude Code and OpenAI Codex how to build, check and ship Odo
 |---|---|
 | **Odoo Addon Kit** (`odoo-addon-kit`) | knowledge: port between versions, test on every version, publish on the Odoo Apps store |
 | **Odoo Review Kit** (`odoo-review-kit`) | agentic: branch review with temporary tests, security audit with exploit tests, update check against existing data |
-| **Odoo DevOps Kit** (`odoo-devops-kit`) | servers: production audit, log triage by cause, safe staging copies |
+| **Odoo DevOps Kit** (`odoo-devops-kit`) | servers: production audit, log triage by cause, safe staging copies, backup restore drills |
 
 ## Odoo Addon Kit
 
@@ -89,6 +89,7 @@ codex plugin add odoo-review-kit@avantgarde-systems      # Codex, after adding t
 | `odoo-server-audit` | checking or hardening a production server: `odoo.conf` (workers, limits, database manager, master password, dbfilter, proxy mode), what the server shows over HTTP, the reverse proxy and websocket, PostgreSQL, backups, the host |
 | `odoo-log-triage` | Odoo is slow, crashing or failing crons: groups the log's errors by cause with the custom-code frame, finds worker kills, database locks and the slowest requests, explains and ranks the fixes |
 | `odoo-staging-copy` | making a staging or test copy of production: copies database and filestore with Odoo's own commands, neutralizes it, then finds what neutralization misses (custom modules' API keys and endpoints, external file storage, inboxes, queue jobs, base URL) and fixes it on the copy |
+| `odoo-backup-drill` | proving backups restore: restores the latest backup into a throwaway neutralized database, checks the filestore, data age and record counts against production, measures the restore time and reports recovery point and time |
 
 ```
 /plugin install odoo-devops-kit --marketplace Avantgarde-Systems/odoo-skills
@@ -113,6 +114,7 @@ plugins/odoo-devops-kit/skills/
   odoo-server-audit/      workflow + scripts/config_audit.py, scripts/http_probe.py + production checklist (nginx, PostgreSQL, Docker, host)
   odoo-log-triage/        workflow + scripts/log_triage.py (groups a log by cause) + error patterns with causes and fixes
   odoo-staging-copy/      workflow + scripts/staging_check.py (what a copy can still reach, read-only in odoo shell)
+  odoo-backup-drill/      workflow + scripts/restore_verify.py (filestore, data age and counts of a restored database)
 ```
 
 The skills are Markdown plus a few small scripts. `branch_scope.py`, `port_scan.py`, `security_scan.py`,
