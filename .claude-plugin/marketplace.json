@@ -13,7 +13,23 @@
       "description": "Port Odoo addons between 17, 18, 19 and 20, test them on every version with Docker, and publish them on the Odoo Apps store.",
       "version": "1.0.0",
       "category": "development",
-      "tags": ["odoo", "erp", "python"]
+      "tags": [
+        "odoo",
+        "erp",
+        "python"
+      ]
+    },
+    {
+      "name": "odoo-review-kit",
+      "source": "./plugins/odoo-review-kit",
+      "description": "Agentic review of Odoo branches: diff against the base branch, tests, temporary tests and a report with fixes.",
+      "version": "1.0.0",
+      "category": "development",
+      "tags": [
+        "odoo",
+        "code-review",
+        "testing"
+      ]
     }
   ]
 }

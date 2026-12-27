@@ -1,0 +1,24 @@
+{
+  "name": "odoo-review-kit",
+  "displayName": "Odoo Review Kit",
+  "version": "1.0.0",
+  "description": "Agentic review for Odoo branches: compares your commits with the base branch, runs the changed modules' tests, writes and runs temporary tests, and reports findings with fixes.",
+  "author": {
+    "name": "Avantgarde Systems",
+    "email": "contact.avantgarde.systems@gmail.com",
+    "url": "https://avantgarde.systems"
+  },
+  "homepage": "https://github.com/Avantgarde-Systems/odoo-skills",
+  "repository": "https://github.com/Avantgarde-Systems/odoo-skills",
+  "license": "MIT",
+  "keywords": [
+    "odoo",
+    "code-review",
+    "testing",
+    "pull-request",
+    "erp",
+    "python"
+  ],
+  "icon": "./assets/icon.png",
+  "supportUrl": "https://github.com/Avantgarde-Systems/odoo-skills/issues"
+}

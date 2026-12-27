@@ -1,7 +1,14 @@
-# Odoo Addon Kit: skills for Claude Code and Codex
+# Odoo skills for Claude Code and Codex
 
-Skills that teach Claude Code and OpenAI Codex how to build Odoo addons that work on **Odoo 17, 18, 19 and 20**:
-port them between versions, test them on every version, and publish them on the Odoo Apps store.
+Plugins that teach Claude Code and OpenAI Codex how to build, check and ship Odoo addons that work on
+**Odoo 17, 18, 19 and 20**.
+
+| Plugin | What it does |
+|---|---|
+| **Odoo Addon Kit** (`odoo-addon-kit`) | knowledge: port between versions, test on every version, publish on the Odoo Apps store |
+| **Odoo Review Kit** (`odoo-review-kit`) | agentic: reviews your branch against its base, runs the tests, writes and runs temporary tests, reports fixes |
+
+## Odoo Addon Kit
 
 Everything here comes from building and publishing about 75 addons on all four versions. Each note was hit in real
 code and checked against the Odoo source; none is copied from release notes or guessed.
@@ -42,6 +49,26 @@ codex plugin add odoo-addon-kit@avantgarde-systems
 **Any other agent that reads `SKILL.md`**: copy the folders under `plugins/odoo-addon-kit/skills/` into its skills
 folder.
 
+## Odoo Review Kit
+
+`odoo-branch-review` does what a careful senior Odoo developer does before a merge:
+
+1. finds the base of your branch (main, master or the Odoo version branch such as `19.0`) and the changed modules;
+2. reviews the diff with Odoo-specific checks: access rights of new models and wizards, `sudo()`, SQL built from
+   strings, public routes, computed fields, upgrades of existing data, version differences, manifest and data files;
+3. runs the tests of the changed modules with your project's own test command;
+4. writes temporary tests for changed behaviour that has none (edge cases, a normal user's access, the claims of
+   your commit messages), runs them and removes them again;
+5. reports a verdict, blockers with `file:line` and concrete failing inputs, and proposed fixes. It applies
+   nothing, commits nothing and pushes nothing without you.
+
+Run it with "review my branch" or `/odoo-branch-review 19.0` in Claude Code.
+
+```
+/plugin install odoo-review-kit --marketplace Avantgarde-Systems/odoo-skills
+codex plugin add odoo-review-kit@avantgarde-systems      # Codex, after adding the marketplace
+```
+
 ## What is inside
 
 ```
@@ -49,11 +76,13 @@ plugins/odoo-addon-kit/skills/
   odoo-version-porting/   workflow + references: odoo-20.md, odoo-18-19.md, odoo-17.md, common-traps.md
   odoo-module-testing/    workflow + scripts/test.sh and scripts/docker-compose.yml (Odoo 17-20 + Postgres)
   odoo-app-store/         workflow + references: manifest.md, page-template.md
+plugins/odoo-review-kit/skills/
+  odoo-branch-review/     workflow + scripts/branch_scope.py (reads git only) + review checklist + test guide
 ```
 
-The skills are Markdown only. `scripts/test.sh` runs on your machine when you or the agent call it: it starts the
-containers of your own compose file and talks to nothing else. The plugin collects no data and makes no network
-calls of its own.
+The skills are Markdown plus two small scripts. `branch_scope.py` only reads git. `scripts/test.sh` runs on your machine when you or the agent call it: it starts the
+containers of your own compose file and talks to nothing else. The plugins collect no data and make no network
+calls of their own.
 
 ## Examples
 
