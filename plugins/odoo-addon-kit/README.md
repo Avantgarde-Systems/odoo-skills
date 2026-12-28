@@ -20,6 +20,8 @@ Skills for Claude Code and OpenAI Codex that help build Odoo addons for Odoo 17,
   wkhtmltopdf setup behind a proxy (`report.url`, workers), Odoo 20's PDF engines, and tests on the real PDF.
 - `odoo-test-writer`: agentic: list what a module does that its tests never touch, write the missing tests, run
   them, then put small bugs into the code one at a time (mutation testing) and close every gap that survives.
+- `odoo-integrations`: call Odoo from outside (XML-RPC, JSON-RPC, JSON-2), receive signed webhooks, send
+  calls out through a queue with retries, and test it all without the other system.
 - `odoo-app-store`: publish on the Odoo Apps store: manifest keys, one branch per version, a store page that
   survives the store's HTML sanitizer, images, prices and updates.
 

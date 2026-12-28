@@ -11,7 +11,7 @@
       "name": "odoo-addon-kit",
       "source": "./plugins/odoo-addon-kit",
       "description": "Port Odoo addons between 17, 18, 19 and 20, test them on every version with Docker, and publish them on the Odoo Apps store.",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "category": "development",
       "tags": [
         "odoo",
