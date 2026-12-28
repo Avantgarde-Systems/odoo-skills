@@ -23,6 +23,7 @@ code and checked against the Odoo source; none is copied from release notes or g
 | `odoo-port-module` | agentic: ports a module to another version itself, runs the tests there and fixes until green |
 | `odoo-translations` | translating a module: strings that really get exported (Python, JS, XML, data), the .pot export per version, .po files checked for placeholders, tags and headers, loading and refreshing translations |
 | `odoo-performance` | a list, report, import or cron is slow: measure (request log, profiler, `assertQueryCount`, EXPLAIN), find N+1 loops, Python filtering, missing indexes and bad computes, fix and prove the gain with numbers |
+| `odoo-frontend` | writing or porting a widget, a JS patch or other web client code: Owl 2 (17-19) vs Owl 3 (20), QUnit/Hoot unit tests and tours that really run in a headless Chrome |
 | `odoo-store-page-check` | before pushing a store branch: manifests, version bumps against the published branch, icons, images and the description page against the store's rules (links, scripts, sanitized CSS, ASCII) |
 
 The agent picks a skill by itself when your request matches it; you can also name it ("use odoo-version-porting
@@ -126,6 +127,7 @@ plugins/odoo-addon-kit/skills/
   odoo-translations/      workflow + scripts/po_check.py (.po files against the .pot) + plural forms + pitfalls
   odoo-performance/       workflow + scripts/perf_scan.py (N+1 loops, filtering, indexes, computes) + before/after patterns
   odoo-store-page-check/  workflow + scripts/store_check.py (whole branch, with version bumps against git)
+  odoo-frontend/          workflow + references: owl-versions.md (one widget on 17/18-19/20), js-tests.md + scripts/Dockerfile.browser
 plugins/odoo-review-kit/skills/
   odoo-branch-review/     workflow + scripts/branch_scope.py (reads git only) + review checklist + test guide
   odoo-security-audit/    workflow + scripts/security_scan.py (attack surface map) + attack surface notes + exploit test template

@@ -14,6 +14,8 @@ Skills for Claude Code and OpenAI Codex that help build Odoo addons for Odoo 17,
   indexes and bad computes, fix them and prove the gain with query counts and timings.
 - `odoo-store-page-check`: check a whole store branch before pushing it: manifests, version bumps against the
   published branch, icons and the description page against the store's rules.
+- `odoo-frontend`: write, port and test web client code on 17-20: Owl 2 vs Owl 3 (20), field widgets, patches,
+  QUnit (17) and Hoot (18-20) unit tests and tours, run headless in Docker with Chrome so that they really run.
 - `odoo-app-store`: publish on the Odoo Apps store: manifest keys, one branch per version, a store page that
   survives the store's HTML sanitizer, images, prices and updates.
 

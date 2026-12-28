@@ -57,5 +57,6 @@ What it does, and why:
 
 ## After the tests
 
-Open every screen of the module once per version in a browser and watch the console. Tests do not load the web
-client, so a broken view, a missing JS header (17) or an Owl 3 rename (20) is only visible there.
+Open every screen of the module once per version in a browser and watch the console. Python tests do not load the
+web client, so a broken view, a missing JS header (17) or an Owl 3 rename (20) is only visible there. JS unit tests
+and tours need Chrome and `websocket-client` in the image, or Odoo skips them silently: see the odoo-frontend skill.
