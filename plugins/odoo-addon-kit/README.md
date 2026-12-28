@@ -16,6 +16,10 @@ Skills for Claude Code and OpenAI Codex that help build Odoo addons for Odoo 17,
   published branch, icons and the description page against the store's rules.
 - `odoo-frontend`: write, port and test web client code on 17-20: Owl 2 vs Owl 3 (20), field widgets, patches,
   QUnit (17) and Hoot (18-20) unit tests and tours, run headless in Docker with Chrome so that they really run.
+- `odoo-pdf-reports`: build and test QWeb PDF reports and labels: paper formats in mm, layouts, barcodes, the
+  wkhtmltopdf setup behind a proxy (`report.url`, workers), Odoo 20's PDF engines, and tests on the real PDF.
+- `odoo-test-writer`: agentic: list what a module does that its tests never touch, write the missing tests, run
+  them, then put small bugs into the code one at a time (mutation testing) and close every gap that survives.
 - `odoo-app-store`: publish on the Odoo Apps store: manifest keys, one branch per version, a store page that
   survives the store's HTML sanitizer, images, prices and updates.
 
