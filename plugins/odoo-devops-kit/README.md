@@ -20,6 +20,9 @@ Skills for Claude Code and OpenAI Codex that look after Odoo 17-20 servers.
 - `odoo-db-health`: a read-only health report straight from PostgreSQL: pending modules that stop the crons, size,
   vacuum, indexes, attachments, the mail queue, overdue and failing crons, housekeeping tables and locks.
 
+- `odoo-docker-production`: make a docker compose deployment production-ready: ports, volumes for the filestore
+  and the database, secrets, health checks, logs, odoo.conf, and a tested stack with nginx, TLS and websocket.
+
 Install in Claude Code:
 
 ```

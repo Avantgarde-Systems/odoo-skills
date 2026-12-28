@@ -95,6 +95,7 @@ codex plugin add odoo-review-kit@avantgarde-systems      # Codex, after adding t
 | `odoo-staging-copy` | making a staging or test copy of production: copies database and filestore with Odoo's own commands, neutralizes it, then finds what neutralization misses (custom modules' API keys and endpoints, external file storage, inboxes, queue jobs, base URL) and fixes it on the copy |
 | `odoo-backup-drill` | proving backups restore: restores the latest backup into a throwaway neutralized database, checks the filestore, data age and record counts against production, measures the restore time and reports recovery point and time |
 | `odoo-db-health` | is the database healthy: pending modules, size, dead rows, unused and missing indexes, attachments, mail queue, overdue and failing crons, housekeeping tables, long transactions (read-only, through psql) |
+| `odoo-docker-production` | build or review a docker compose deployment: published ports, filestore and database volumes, PostgreSQL 18's data path, secrets, health checks, Odoo 20's http_interface, with a stack (Odoo, PostgreSQL, nginx with TLS) that was started and probed |
 
 ```
 /plugin install odoo-devops-kit --marketplace Avantgarde-Systems/odoo-skills
@@ -135,6 +136,7 @@ plugins/odoo-devops-kit/skills/
   odoo-staging-copy/      workflow + scripts/staging_check.py (what a copy can still reach, read-only in odoo shell)
   odoo-backup-drill/      workflow + scripts/restore_verify.py (filestore, data age and counts of a restored database)
   odoo-db-health/         workflow + scripts/db_health.py (read-only report through psql, never loads Odoo)
+  odoo-docker-production/ workflow + scripts/compose_check.py + a tested production stack (compose, odoo.conf, nginx)
 plugins/odoo-ai-kit/skills/
   odoo-ai-connect/        workflow + scripts/odoo_rpc.py (read-only-by-default client for Odoo 17-20, standard library only)
 ```
@@ -142,7 +144,8 @@ plugins/odoo-ai-kit/skills/
 The skills are Markdown plus a few small scripts. `branch_scope.py`, `port_scan.py`, `po_check.py`,
 `perf_scan.py`, `store_check.py`, `security_scan.py`, `config_audit.py` and `log_triage.py` only read files and
 git. `http_probe.py` sends ordinary requests only to the server URL you give it, and `odoo_rpc.py` only to the
-Odoo in your env file. `db_health.py` runs read-only queries through the psql command you give it. The scripts
+Odoo in your env file. `db_health.py` runs read-only queries through the psql command you give it, and `compose_check.py` reads
+`docker compose config` without printing environment values. The scripts
 for `odoo shell` (`snapshot.py`, `staging_check.py`, `restore_verify.py`) run inside your own Odoo.
 `scripts/test.sh` starts the containers of your own compose file and talks to nothing else. The plugins collect
 no data and make no network calls of their own.
